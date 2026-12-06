@@ -64,7 +64,15 @@ TEST_CASE("create_market", "[json_encoder]") {
   server::oms::Order order;
   auto ref_data = create_ref_data();
   auto request_id = "1234"sv;
-  auto message = protocol::json::Encoder::add_order(buffer, create_order, order, ref_data, request_id, {});
+  auto create = server::oms::Create{
+      .order = order,
+      .ref_data = ref_data,
+      .create_order = create_order,
+      .request_id = request_id,
+  };
+  TraceInfo trace_info;
+  Trace event{trace_info, create};
+  auto message = protocol::json::Encoder::add_order(buffer, event, {});
   CHECK(
       message == R"({)"
                  R"("clientOid":"1234",)"
@@ -105,7 +113,15 @@ TEST_CASE("create_limit", "[json_add_order]") {
   server::oms::Order order;
   auto ref_data = create_ref_data();
   auto request_id = "1234"sv;
-  auto message = protocol::json::Encoder::add_order(buffer, create_order, order, ref_data, request_id, {});
+  auto create = server::oms::Create{
+      .order = order,
+      .ref_data = ref_data,
+      .create_order = create_order,
+      .request_id = request_id,
+  };
+  TraceInfo trace_info;
+  Trace event{trace_info, create};
+  auto message = protocol::json::Encoder::add_order(buffer, event, {});
   CHECK(
       message == R"({)"
                  R"("clientOid":"1234",)"
@@ -148,7 +164,15 @@ TEST_CASE("create_ioc", "[json_add_order]") {
   server::oms::Order order;
   auto ref_data = create_ref_data();
   auto request_id = "1234"sv;
-  auto message = protocol::json::Encoder::add_order(buffer, create_order, order, ref_data, request_id, {});
+  auto create = server::oms::Create{
+      .order = order,
+      .ref_data = ref_data,
+      .create_order = create_order,
+      .request_id = request_id,
+  };
+  TraceInfo trace_info;
+  Trace event{trace_info, create};
+  auto message = protocol::json::Encoder::add_order(buffer, event, {});
   CHECK(
       message == R"({)"
                  R"("clientOid":"1234",)"
@@ -192,7 +216,15 @@ TEST_CASE("create_post_only", "[json_add_order]") {
   server::oms::Order order;
   auto ref_data = create_ref_data();
   auto request_id = "1234"sv;
-  auto message = protocol::json::Encoder::add_order(buffer, create_order, order, ref_data, request_id, {});
+  auto create = server::oms::Create{
+      .order = order,
+      .ref_data = ref_data,
+      .create_order = create_order,
+      .request_id = request_id,
+  };
+  TraceInfo trace_info;
+  Trace event{trace_info, create};
+  auto message = protocol::json::Encoder::add_order(buffer, event, {});
   CHECK(
       message == R"({)"
                  R"("clientOid":"1234",)"
@@ -239,7 +271,15 @@ TEST_CASE("ws_create_market", "[json_encoder]") {
   server::oms::Order order;
   auto ref_data = create_ref_data();
   auto request_id = "1234"sv;
-  auto message = protocol::json::Encoder::ws_add_order(buffer, create_order, order, ref_data, request_id, {});
+  auto create = server::oms::Create{
+      .order = order,
+      .ref_data = ref_data,
+      .create_order = create_order,
+      .request_id = request_id,
+  };
+  TraceInfo trace_info;
+  Trace event{trace_info, create};
+  auto message = protocol::json::Encoder::ws_add_order(buffer, event, {});
   CHECK(
       message == R"({)"
                  R"("id":"1234",)"
@@ -284,7 +324,15 @@ TEST_CASE("ws_create_ioc", "[json_encoder]") {
   server::oms::Order order;
   auto ref_data = create_ref_data();
   auto request_id = "1234"sv;
-  auto message = protocol::json::Encoder::ws_add_order(buffer, create_order, order, ref_data, request_id, {});
+  auto create = server::oms::Create{
+      .order = order,
+      .ref_data = ref_data,
+      .create_order = create_order,
+      .request_id = request_id,
+  };
+  TraceInfo trace_info;
+  Trace event{trace_info, create};
+  auto message = protocol::json::Encoder::ws_add_order(buffer, event, {});
   CHECK(
       message == R"({)"
                  R"("id":"1234",)"

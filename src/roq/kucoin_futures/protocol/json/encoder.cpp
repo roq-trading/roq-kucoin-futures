@@ -14,13 +14,9 @@ namespace protocol {
 namespace json {
 
 // missing: leverage
-std::string_view Encoder::add_order(
-    std::string &buffer,
-    CreateOrder const &create_order,
-    server::oms::Order const &,
-    server::oms::RefData const &ref_data,
-    std::string_view const &request_id,
-    roq::MarginMode default_margin_mode) {
+std::string_view Encoder::add_order(std::string &buffer, Trace<server::oms::Create> const &event, roq::MarginMode default_margin_mode) {
+  auto &[trace_info, create] = event;
+  auto &[order, ref_data, create_order, request_id] = create;
   buffer.clear();
   auto side = map(create_order.side).template get<protocol::json::Side>();
   auto type = map(create_order.order_type).template get<protocol::json::OrderType>();
@@ -79,14 +75,10 @@ std::string_view Encoder::add_order(
 
 // WSAPI
 
-std::string_view Encoder::ws_add_order(
-    std::string &buffer,
-    CreateOrder const &create_order,
-    server::oms::Order const &order,
-    server::oms::RefData const &ref_data,
-    std::string_view const &request_id,
-    roq::MarginMode margin_mode) {
-  auto args = add_order(buffer, create_order, order, ref_data, request_id, margin_mode);
+std::string_view Encoder::ws_add_order(std::string &buffer, Trace<server::oms::Create> const &event, roq::MarginMode margin_mode) {
+  auto &[trace_info, create] = event;
+  auto &[order, ref_data, create_order, request_id] = create;
+  auto args = add_order(buffer, event, margin_mode);
   // note! just overwrite
   buffer = fmt::format(
       R"({{)"
@@ -99,13 +91,9 @@ std::string_view Encoder::ws_add_order(
   return buffer;
 }
 
-std::string_view Encoder::ws_cancel_order(
-    std::string &buffer,
-    CancelOrder const &,
-    server::oms::Order const &order,
-    server::oms::RefData const &,
-    std::string_view const &request_id,
-    [[maybe_unused]] std::string_view const &previous_request_id) {
+std::string_view Encoder::ws_cancel_order(std::string &buffer, Trace<server::oms::Cancel> const &event) {
+  auto &[trace_info, cancel] = event;
+  auto &[order, ref_data, cancel_order, request_id, previous_request_id] = cancel;
   buffer.clear();
   fmt::format_to(
       std::back_inserter(buffer),
