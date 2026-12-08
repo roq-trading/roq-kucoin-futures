@@ -210,6 +210,16 @@
       "name": "tax",
       "type": "std/double",
       "comment": "undoc"
+    },
+    {
+      "name": "bePx",
+      "type": "std/double",
+      "comment": "undoc"
+    },
+    {
+      "name": "openMaxPos",
+      "type": "std/double",
+      "comment": "undoc"
     }
   ]
 }
