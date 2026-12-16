@@ -522,7 +522,7 @@ void Rest::operator()(Trace<protocol::json::OrderBookAck> const &event) {
       }
       shared_.depth_request_queue.emplace_back(symbol);
     };
-    sequencer(mbp.bids, mbp.asks, sequence, false, publish_snapshot, request_snapshot);
+    sequencer(trace_info, mbp.bids, mbp.asks, sequence, false, publish_snapshot, request_snapshot);
   } catch (BadState &) {
     log::warn(R"(RESUBSCRIBE symbol="{}")"sv, symbol);
     // XXX HANS publish stale

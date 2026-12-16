@@ -80,10 +80,8 @@ void Throttle::operator()(Trace<web::rest::MessageHeader> const &event) {
       return;
     }
     /*
-    auto now = clock::get_system();
-    auto now_utc = clock::get_realtime();
     auto period = std::chrono::milliseconds{params_.reset};
-    suspend_until_ = std::max(suspend_until_, now + period);
+    suspend_until_ = std::max(suspend_until_, trace_info.origin_create_time + period);
     */
   };
   auto key = parse_header(header.name);
@@ -115,14 +113,12 @@ void Throttle::operator()(Trace<web::rest::MessageEnd> const &event) {
   switch (message_end.status) {
     using enum web::http::Status;
     [[unlikely]] case FORBIDDEN: {  // 403
-      auto now = clock::get_system();
-      suspend_until_ = std::max(suspend_until_, now + BLOCKED_BACKOFF);
+      suspend_until_ = std::max(suspend_until_, trace_info.origin_create_time + BLOCKED_BACKOFF);
       break;
     }
     [[unlikely]] case TOO_MANY_REQUESTS: {  // 429
       if (suspend_until_.count() == 0) {
-        auto now = clock::get_system();
-        suspend_until_ = now + DEFAULT_BACKOFF;
+        suspend_until_ = trace_info.origin_create_time + DEFAULT_BACKOFF;
       }
       break;
     }
