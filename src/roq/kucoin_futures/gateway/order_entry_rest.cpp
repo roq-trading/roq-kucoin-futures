@@ -786,6 +786,7 @@ void OrderEntryREST::operator()(Trace<protocol::json::FillsAck> const &event) {
   log::info<2>("fills_ack={}"sv, fills_ack);
   for (auto &item : fills_ack.data) {
     log::debug("item={}"sv, item);
+    /*
     auto fill = Fill{
         .exchange_time_utc = {},
         .external_trade_id = item.trade_id,
@@ -820,6 +821,7 @@ void OrderEntryREST::operator()(Trace<protocol::json::FillsAck> const &event) {
         .strategy_id = {},
     };
     // create_trace_and_dispatch(shared_.dispatcher, trace_info, trade_update, true, order.user_id, order.client_order_id);
+    */
   }
 }
 
