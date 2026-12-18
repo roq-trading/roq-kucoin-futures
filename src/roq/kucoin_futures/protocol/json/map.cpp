@@ -9,10 +9,6 @@ using namespace std::literals;
 namespace roq {
 
 namespace {
-server::tools::LogOnce LOG_ONCE{"Map"sv};
-}
-
-namespace {
 template <typename... Args>
 using Helper = detail::MapHelper<Args...>;
 }
@@ -23,8 +19,8 @@ using Helper = detail::MapHelper<Args...>;
 
 template <>
 template <>
-constexpr Helper<int32_t>::operator std::optional<roq::Error>() const {
-  auto value = std::get<0>(args_);
+constexpr Helper<int32_t, std::string_view>::operator std::optional<roq::Error>() const {
+  auto &[value, description] = args_;
   switch (value) {
     case 0:
       return Error::UNDEFINED;
@@ -35,16 +31,17 @@ constexpr Helper<int32_t>::operator std::optional<roq::Error>() const {
     case 330'008:
       return Error::RISK_LIMIT_REACHED;
   }
-  LOG_ONCE("error_code"sv, value);
+  static server::tools::LogOnce LOG_ONCE{"error_code"sv};
+  LOG_ONCE(description, value);
   return Error::UNKNOWN;
 }
 
-static_assert(Helper{int32_t{0}} == roq::Error::UNDEFINED);
-static_assert(Helper{int32_t{200'000}} == roq::Error::UNDEFINED);
+static_assert(Helper{int32_t{0}, ""sv} == roq::Error::UNDEFINED);
+static_assert(Helper{int32_t{200'000}, ""sv} == roq::Error::UNDEFINED);
 
 template <>
 template <>
-std::optional<roq::Error> Map<int32_t>::helper() const {
+std::optional<roq::Error> Map<int32_t, std::string_view>::helper() const {
   return Helper{args_};
 }
 

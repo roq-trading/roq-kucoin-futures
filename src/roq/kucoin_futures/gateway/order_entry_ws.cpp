@@ -268,7 +268,7 @@ void OrderEntryWS::operator()(Trace<protocol::json::WSError> const &event) {
           .request_type = request_type,
           .origin = Origin::EXCHANGE,
           .request_status = RequestStatus::REJECTED,
-          .error = map(error.code),
+          .error = map(error.code, error.msg),
           .text = error.msg,
           .version = {},
           .request_id = error.id,

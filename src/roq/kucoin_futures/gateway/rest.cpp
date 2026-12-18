@@ -313,7 +313,7 @@ void Rest::get_contracts_ack(Trace<web::rest::Response> const &event, uint32_t s
           (*this)(event_2);
           download_.check(trace_info, STATE);
         } else {
-          auto error = map(contracts_ack.code).template get<Error>();
+          auto error = map(contracts_ack.code, contracts_ack.msg).template get<Error>();
           handle_error(Origin::EXCHANGE, RequestStatus::REJECTED, error, contracts_ack.msg);
         }
       }
